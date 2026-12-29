@@ -14,7 +14,8 @@
     "api:check": "node scripts/sync-openapi.mjs --check",
     "api:generate": "node scripts/generate-api.mjs",
     "docs:check": "node scripts/check-docs.mjs",
-    "public:check": "node scripts/check-public-repo.mjs"
+    "public:check": "node scripts/check-public-repo.mjs",
+    "mcp:check": "node scripts/check-mcp-http.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.30.0",

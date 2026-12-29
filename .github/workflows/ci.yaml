@@ -42,3 +42,19 @@ jobs:
 
       - name: Build production site
         run: npm run build
+
+      - name: Check Docs MCP HTTP behavior
+        run: |
+          npm start -- --port 3000 &
+          for attempt in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15; do
+            if curl --fail --silent --show-error \
+              "http://127.0.0.1:3000/docs/v2" >/dev/null; then
+              break
+            fi
+            if [ "$attempt" -eq 15 ]; then
+              echo "The built documentation server did not become healthy." >&2
+              exit 1
+            fi
+            sleep 2
+          done
+          DOCS_ORIGIN=http://127.0.0.1:3000 npm run mcp:check
