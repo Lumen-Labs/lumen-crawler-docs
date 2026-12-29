@@ -122,6 +122,16 @@ for (const route of routeFiles.keys()) {
 }
 
 for (const [sourceRoute, body] of sources) {
+  if (
+    /\]\(\/mcp(?:[)#?\s]|$)/.test(body) ||
+    /\]\(\/docs\/mcp(?:[)#?\s]|$)/.test(body) ||
+    /href=["']\/(?:docs\/)?mcp["']/.test(body)
+  ) {
+    errors.push(
+      `${sourceRoute}: link to /mcp hits the Docs MCP transport; link to /v2/docs-mcp instead`,
+    );
+  }
+
   for (const match of body.matchAll(markdownLink)) {
     const raw = match[1] ?? match[2];
     const [target, fragment] = raw.split("#", 2);

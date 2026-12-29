@@ -68,6 +68,7 @@ No environment file is required for local development. [`.env.example`](.env.exa
 | `npm run dev` | Local documentation server on port 3001 |
 | `npm run docs:check` | Visible route tree, internal links, anchors, JSON examples, OpenAPI snapshot |
 | `npm run public:check` | Tracked files for secrets and private material |
+| `npm run mcp:check` | Browser `/docs/mcp` redirects and Streamable HTTP MCP initialize (needs a running server) |
 | `npm run api:check` | Checked-in OpenAPI snapshot matches sibling `lumen-crawler2` |
 | `npm run api:generate` | Regenerates reference MDX from the snapshot |
 | `npm run build` | Production site |
@@ -77,6 +78,8 @@ npm run docs:check
 npm run public:check
 npm run build
 ```
+
+After `npm start`, `DOCS_ORIGIN=http://127.0.0.1:3000 npm run mcp:check` confirms that browser requests to `/docs/mcp` do not return 406 and that MCP initialize still succeeds.
 
 ## Synchronize the API reference
 
