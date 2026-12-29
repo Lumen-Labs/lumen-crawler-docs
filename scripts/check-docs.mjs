@@ -285,9 +285,20 @@ const runtimePackageCommand = deployWorkflow
     }
     return command;
   }, "");
-if (!runtimePackageCommand.split(/\s+/).includes("content")) {
+const runtimePackageEntries = runtimePackageCommand.split(/\s+/);
+if (!runtimePackageEntries.includes("content")) {
   errors.push(
     "Production runtime package must include content for Markdown and Docs MCP reads",
+  );
+}
+if (!runtimePackageEntries.includes("schemas")) {
+  errors.push(
+    "Production runtime package must include schemas for OpenAPI reads",
+  );
+}
+if (runtimePackageEntries.includes(".source")) {
+  errors.push(
+    "Production runtime package must not require .source; current Fumadocs builds do not emit it",
   );
 }
 

@@ -15,6 +15,7 @@ import {
 import { notFound } from "next/navigation";
 import { createRelativeLink } from "fumadocs-ui/mdx";
 import { getMDXComponents, OpenAPIPage } from "@/mdx-components";
+import type { OpenAPIPageProps } from "fumadocs-openapi/ui";
 import { LlmsPointer } from "@/components/agent-note";
 import { absoluteDocsUrl, markdownDocsUrl } from "@/lib/site";
 
@@ -39,13 +40,13 @@ export default async function Page(props: {
             a: createRelativeLink(sourceV2, page),
             APIPage: async (apiPageProps: Record<string, unknown>) => (
               <OpenAPIPage
-                {...(apiPageProps as any)}
+                {...(apiPageProps as OpenAPIPageProps)}
                 {...openapiPreload}
               />
             ),
             OpenAPIPage: async (apiPageProps: Record<string, unknown>) => (
               <OpenAPIPage
-                {...(apiPageProps as any)}
+                {...(apiPageProps as OpenAPIPageProps)}
                 {...openapiPreload}
               />
             ),
