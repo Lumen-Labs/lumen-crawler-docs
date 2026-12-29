@@ -22,7 +22,7 @@ On `217.160.52.62` as `chriscoder`:
 - PM2 app `lumen-crawler-docs` on port **3878**
 - PM2 app `lumen-crawler-docs-tunnel` (`cloudflared tunnel run`) to the remotely managed tunnel `lumen-crawler-docs`
 
-Release tarball must include `.next` (without `cache`/`dev`), `content`, `public`, `.source`, `package.json`, `package-lock.json`, `ecosystem.config.js`, and `next.config.mjs`. After extract, `pm2 delete` then `pm2 start ecosystem.config.js` from the new `current` directory so the cwd updates.
+Release tarball must include `.next` (without `cache`/`dev`), `content`, `public`, `schemas`, `package.json`, `package-lock.json`, `ecosystem.config.js`, and `next.config.mjs`. After extract, `pm2 delete` then `pm2 start ecosystem.config.js` from the new `current` directory so the cwd updates.
 
 Health check: `http://127.0.0.1:3878/docs/v2/quickstart`
 

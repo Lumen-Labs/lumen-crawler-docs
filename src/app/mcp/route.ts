@@ -1,6 +1,6 @@
-import { NextResponse } from "next/server";
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
 import { createDocsMcpServer } from "@/lib/docs-mcp-server";
+import { mcpBrowserRedirectResponse } from "@/lib/mcp-browser-redirect";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -29,7 +29,7 @@ export async function POST(req: Request) {
 
 export async function GET(req: Request) {
   if (isBrowserDocsRequest(req)) {
-    return NextResponse.redirect(new URL("/docs/v2/docs-mcp", req.url), 307);
+    return mcpBrowserRedirectResponse();
   }
   return handle(req);
 }

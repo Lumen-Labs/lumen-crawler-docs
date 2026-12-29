@@ -69,6 +69,9 @@ No environment file is required for local development. [`.env.example`](.env.exa
 | `npm run docs:check` | Visible route tree, internal links, anchors, JSON examples, OpenAPI snapshot |
 | `npm run public:check` | Tracked files for secrets and private material |
 | `npm run mcp:check` | Browser `/docs/mcp` redirects and Streamable HTTP MCP initialize (needs a running server) |
+| `npm test` | Browser `/docs/mcp` redirect Location stays relative when the request URL is localhost |
+| `npm run lint` | ESLint (uses the TypeScript 6 API; `tsc` remains TypeScript 7) |
+| `npm run typecheck` | TypeScript 7 `--noEmit` |
 | `npm run api:check` | Checked-in OpenAPI snapshot matches sibling `lumen-crawler2` |
 | `npm run api:generate` | Regenerates reference MDX from the snapshot |
 | `npm run build` | Production site |

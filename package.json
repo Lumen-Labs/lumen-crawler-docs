@@ -15,7 +15,10 @@
     "api:generate": "node scripts/generate-api.mjs",
     "docs:check": "node scripts/check-docs.mjs",
     "public:check": "node scripts/check-public-repo.mjs",
-    "mcp:check": "node scripts/check-mcp-http.mjs"
+    "mcp:check": "node scripts/check-mcp-http.mjs",
+    "test": "node --experimental-strip-types scripts/check-mcp-redirect.mjs",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.30.0",
@@ -43,7 +46,8 @@
     "openapi-types": "^12.1.3",
     "postcss": "^8.5.35",
     "tailwindcss": "^4.1.11",
-    "typescript": "^7.0.2",
+    "@typescript/native": "npm:typescript@7.0.2",
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
     "yaml": "^2.9.1"
   }
 }

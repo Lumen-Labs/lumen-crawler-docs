@@ -32,6 +32,59 @@ if (browserGet.response.status === 406) {
   if (!location.includes("/docs/v2/docs-mcp")) {
     fail(`Browser GET /docs/mcp redirected to ${location || "(missing Location)"}`);
   }
+  if (/localhost/i.test(location) || /:3878(?:\/|$)/.test(location)) {
+    fail(`Browser GET /docs/mcp redirected to an internal origin: ${location}`);
+  }
+}
+
+let rscRedirectUrl = `${mcpUrl}?_rsc=regression`;
+let rscRedirect = await request(rscRedirectUrl, {
+  headers: {
+    Accept: "*/*",
+    RSC: "1",
+    "Next-Router-Prefetch": "1",
+  },
+});
+for (let hop = 0; hop < 3; hop += 1) {
+  if (rscRedirect.response.status === 406) {
+    fail("RSC prefetch GET /docs/mcp returned 406");
+    break;
+  }
+  if (
+    rscRedirect.response.status !== 307 &&
+    rscRedirect.response.status !== 302
+  ) {
+    break;
+  }
+  const rscLocation = rscRedirect.response.headers.get("location") ?? "";
+  if (/localhost/i.test(rscLocation) || /:3878(?:\/|$)/.test(rscLocation)) {
+    fail(
+      `RSC prefetch GET /docs/mcp redirected to an internal origin: ${rscLocation}`,
+    );
+    break;
+  }
+  if (rscLocation.includes("/docs/v2/docs-mcp")) {
+    break;
+  }
+  rscRedirectUrl = new URL(rscLocation, rscRedirectUrl).href;
+  rscRedirect = await request(rscRedirectUrl, {
+    headers: {
+      Accept: "*/*",
+      RSC: "1",
+      "Next-Router-Prefetch": "1",
+    },
+  });
+}
+if (
+  rscRedirect.response.status === 307 ||
+  rscRedirect.response.status === 302
+) {
+  const rscLocation = rscRedirect.response.headers.get("location") ?? "";
+  if (!rscLocation.includes("/docs/v2/docs-mcp")) {
+    fail(
+      `RSC prefetch GET /docs/mcp redirected to ${rscLocation || "(missing Location)"}`,
+    );
+  }
 }
 
 const rscGet = await fetch(`${mcpUrl}?_rsc=regression`, {

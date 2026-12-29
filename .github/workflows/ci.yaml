@@ -36,6 +36,9 @@ jobs:
       - name: Validate public repository contents
         run: npm run public:check
 
+      - name: Check Docs MCP browser redirect
+        run: npm test
+
       - name: Audit dependencies
         continue-on-error: true
         run: npm audit --audit-level=high
