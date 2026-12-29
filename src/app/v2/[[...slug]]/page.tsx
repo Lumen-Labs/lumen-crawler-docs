@@ -9,7 +9,9 @@ import {
   DocsBody,
   DocsDescription,
   DocsTitle,
-} from "fumadocs-ui/page";
+  EditOnGitHub,
+  PageLastUpdate,
+} from "fumadocs-ui/layouts/docs/page";
 import { notFound } from "next/navigation";
 import { createRelativeLink } from "fumadocs-ui/mdx";
 import { getMDXComponents, OpenAPIPage } from "@/mdx-components";
@@ -27,19 +29,7 @@ export default async function Page(props: {
   const openapiPreload = await getOpenAPIPreload();
 
   return (
-    <DocsPage
-      toc={page.data.toc}
-      full={page.data.full}
-      {...(page.data.lastModified
-        ? { lastUpdate: page.data.lastModified }
-        : {})}
-      editOnGithub={{
-        owner: "Lumen-Labs",
-        repo: "lumen-crawler-docs",
-        sha: "main",
-        path: `content/v2/${page.path}`,
-      }}
-    >
+    <DocsPage toc={page.data.toc} full={page.data.full}>
       <LlmsPointer />
       <DocsTitle>{page.data.title}</DocsTitle>
       <DocsDescription>{page.data.description}</DocsDescription>
@@ -53,9 +43,21 @@ export default async function Page(props: {
                 {...openapiPreload}
               />
             ),
+            OpenAPIPage: async (apiPageProps: Record<string, unknown>) => (
+              <OpenAPIPage
+                {...(apiPageProps as any)}
+                {...openapiPreload}
+              />
+            ),
           })}
         />
       </DocsBody>
+      <EditOnGitHub
+        href={`https://github.com/Lumen-Labs/lumen-crawler-docs/blob/main/content/v2/${page.path}`}
+      />
+      {page.data.lastModified ? (
+        <PageLastUpdate date={page.data.lastModified} />
+      ) : null}
     </DocsPage>
   );
 }

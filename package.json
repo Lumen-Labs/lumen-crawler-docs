@@ -14,15 +14,14 @@
     "api:check": "node scripts/sync-openapi.mjs --check",
     "api:generate": "node scripts/generate-api.mjs",
     "docs:check": "node scripts/check-docs.mjs",
-    "public:check": "node scripts/check-public-repo.mjs",
-    "postinstall": "fumadocs-mdx"
+    "public:check": "node scripts/check-public-repo.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.30.0",
-    "fumadocs-core": "16.15.0",
-    "fumadocs-mdx": "15.3.1",
-    "fumadocs-openapi": "11.3.0",
-    "fumadocs-ui": "16.15.0",
+    "fumadocs-core": "17.0.7",
+    "fumadocs-mdx": "16.1.7",
+    "fumadocs-openapi": "13.0.2",
+    "fumadocs-ui": "17.0.7",
     "katex": "^0.19.1",
     "lucide-react": "1.63.0",
     "next": "16.5.3",
@@ -30,7 +29,7 @@
     "react-dom": "19.3.1",
     "rehype-katex": "^7.0.1",
     "remark-math": "^6.0.0",
-    "shiki": "4.5.0"
+    "shiki": "4.8.3"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.1.11",

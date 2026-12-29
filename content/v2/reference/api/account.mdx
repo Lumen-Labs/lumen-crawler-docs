@@ -48,14 +48,14 @@ _openapi:
 
 {/* Generated from schemas\/lumen-crawler.openapi.json. Run npm run api:generate after syncing the schema. */}
 
+Console account, usage, and API keys
+
 export default function Layout(props) {
-  const { APIPage, OpenAPIPage } = props.components ?? {};
-  // "APIPage" is the old name from v10, this allows both for backward compatibility
-  const Comp = OpenAPIPage ?? APIPage;
+  const { OpenAPIPage } = props.components ?? {};
   return (
     <>
       {props.children}
-      <Comp document="schemas/lumen-crawler.openapi.json" webhooks={[]} operations={[{"path":"/account","method":"get"},{"path":"/account/usage","method":"get"},{"path":"/account/keys","method":"get"},{"path":"/account/keys","method":"post"},{"path":"/account/keys/{id}","method":"delete"}]} showTitle showDescription />
+      <OpenAPIPage document="schemas/lumen-crawler.openapi.json" webhooks={[]} operations={[{"path":"/account","method":"get"},{"path":"/account/usage","method":"get"},{"path":"/account/keys","method":"get"},{"path":"/account/keys","method":"post"},{"path":"/account/keys/{id}","method":"delete"}]} showTitle showDescription />
     </>
   );
 }
