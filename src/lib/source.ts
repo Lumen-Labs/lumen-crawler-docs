@@ -1,4 +1,4 @@
-import { v2 } from "@/.source";
+import { defineDocs } from "fumadocs-mdx/macro";
 import { loader } from "fumadocs-core/source";
 import { createOpenAPI } from "fumadocs-openapi/server";
 import React, { createElement } from "react";
@@ -17,6 +17,14 @@ function resolveIcon(iconName: string | undefined) {
     } as React.Attributes);
   return undefined;
 }
+
+const v2 = defineDocs({
+  dir: "content/v2",
+  docs: {
+    async: false,
+    lastModified: true,
+  },
+});
 
 export const openapi = createOpenAPI({
   input: ["schemas/lumen-crawler.openapi.json"],

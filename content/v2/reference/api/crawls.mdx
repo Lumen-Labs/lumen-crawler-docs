@@ -73,14 +73,14 @@ _openapi:
 
 {/* Generated from schemas\/lumen-crawler.openapi.json. Run npm run api:generate after syncing the schema. */}
 
+Create, poll, and read crawls
+
 export default function Layout(props) {
-  const { APIPage, OpenAPIPage } = props.components ?? {};
-  // "APIPage" is the old name from v10, this allows both for backward compatibility
-  const Comp = OpenAPIPage ?? APIPage;
+  const { OpenAPIPage } = props.components ?? {};
   return (
     <>
       {props.children}
-      <Comp document="schemas/lumen-crawler.openapi.json" webhooks={[]} operations={[{"path":"/crawls","method":"get"},{"path":"/crawls","method":"post"},{"path":"/crawls/{id}","method":"get"},{"path":"/crawls/{id}/pages","method":"get"},{"path":"/crawls/{id}/map","method":"get"},{"path":"/crawls/{id}/doors","method":"get"},{"path":"/crawls/{id}/cleaned","method":"get"},{"path":"/crawls/{id}/cancel","method":"post"}]} showTitle showDescription />
+      <OpenAPIPage document="schemas/lumen-crawler.openapi.json" webhooks={[]} operations={[{"path":"/crawls","method":"get"},{"path":"/crawls","method":"post"},{"path":"/crawls/{id}","method":"get"},{"path":"/crawls/{id}/pages","method":"get"},{"path":"/crawls/{id}/map","method":"get"},{"path":"/crawls/{id}/doors","method":"get"},{"path":"/crawls/{id}/cleaned","method":"get"},{"path":"/crawls/{id}/cancel","method":"post"}]} showTitle showDescription />
     </>
   );
 }

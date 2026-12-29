@@ -28,14 +28,14 @@ _openapi:
 
 {/* Generated from schemas\/lumen-crawler.openapi.json. Run npm run api:generate after syncing the schema. */}
 
+Stripe Checkout and Customer Portal
+
 export default function Layout(props) {
-  const { APIPage, OpenAPIPage } = props.components ?? {};
-  // "APIPage" is the old name from v10, this allows both for backward compatibility
-  const Comp = OpenAPIPage ?? APIPage;
+  const { OpenAPIPage } = props.components ?? {};
   return (
     <>
       {props.children}
-      <Comp document="schemas/lumen-crawler.openapi.json" webhooks={[]} operations={[{"path":"/billing/checkout","method":"post"},{"path":"/billing/portal","method":"post"}]} showTitle showDescription />
+      <OpenAPIPage document="schemas/lumen-crawler.openapi.json" webhooks={[]} operations={[{"path":"/billing/checkout","method":"post"},{"path":"/billing/portal","method":"post"}]} showTitle showDescription />
     </>
   );
 }

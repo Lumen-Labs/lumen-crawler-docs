@@ -19,9 +19,6 @@
     "jsx": "react-jsx",
     "incremental": true,
     "paths": {
-      "@/.source": [
-        "./.source/server.ts"
-      ],
       "@/*": [
         "./src/*"
       ]
